@@ -1,0 +1,41 @@
+<h3>CPU scheduling mod for Palworld on older CPUs</h3>
+<p>PalworldFXCore is a small DLL that loads with the game and changes how Windows hands out CPU time to the game's threads. It doesn't touch graphics settings, game files or saves. It is a port of my Expedition 33 and Windrose mods to Palworld (Unreal Engine 5.1).</p>
+
+<h3>Measured on my PC</h3>
+<p>AMD FX-8350, Radeon RX 6600, 1080p, all Epic, TSR. Recorded with PresentMon at a large end-game base, with stock and modded scheduling alternated every minute for about 40 minutes:</p>
+<ul>
+<li><b>Stutters over 50 ms:</b> 15.8 a minute to <b>7.2</b> (about half)</li>
+<li><b>1% low FPS:</b> 15.8 to <b>17.2</b> (+9%)</li>
+<li><b>Average FPS:</b> 28.9 to 29.5 (no real change)</li>
+</ul>
+<p>It feels smoother, but it won't raise your average frame rate at a big base: Palworld's main game thread runs at 93-96% of one core there no matter what. Your results will differ. Newer CPUs have less to gain.</p>
+
+<h3>What the mod changes</h3>
+<ul>
+<li><b>Keeps the frame threads apart.</b> The game, render and RHI threads each prefer their own core or module.</li>
+<li><b>Leaves the background workers free.</b> A busy base keeps them loaded, so they keep every core.</li>
+<li><b>Steadier frame pacing.</b> 0.5 ms timer resolution, Above Normal priority for the frame threads, and no Windows power throttling for the game.</li>
+</ul>
+
+<h3>Install</h3>
+<ol>
+<li>In Steam, right-click Palworld, then Manage, then Browse local files.</li>
+<li>Extract the zip into that folder. <b>xinput1_3.dll</b> and <b>PalworldFXCore.ini</b> end up in <b>Pal\Binaries\Win64</b>.</li>
+<li>Start the game. A <b>PalworldFXCore.log</b> appears next to the DLL and shows your CPU and the threads it adjusted. No log means it didn't load.</li>
+</ol>
+<p>Steam version only. Every fix has its own switch in PalworldFXCore.ini.</p>
+
+<h3>Uninstall</h3>
+<p>Delete xinput1_3.dll, PalworldFXCore.ini and PalworldFXCore.log from Pal\Binaries\Win64.</p>
+
+<h3>Good to know</h3>
+<ul>
+<li>Works with UE4SS: it loads as xinput1_3.dll, UE4SS loads as dwmapi.dll.</li>
+<li>Controllers work as before: every XInput call goes straight to the real DLL.</li>
+<li>The DLL makes no network connections. Tested in single-player.</li>
+<li>Please post your CPU, GPU and log in the comments.</li>
+</ul>
+
+<h3>How this mod was made</h3>
+<p>The C code, this page's text and the images were written with an AI assistant, Claude (Anthropic). I tested it in the game on my own PC (AMD FX-8350, Radeon RX 6600), and the measurements above come from that testing.</p>
+<p>Full source code (MIT license): <a href="https://github.com/mcirish3/PalworldFXCore">github.com/mcirish3/PalworldFXCore</a></p>

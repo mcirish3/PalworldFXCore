@@ -1,0 +1,65 @@
+[size=5][b]PalworldFXCore - CPU Scheduling Mod for Older CPUs[/b][/size]
+
+[b]A small runtime mod that changes how Windows schedules Palworld's threads on your CPU. At a busy base it cut stutters about in half on the test PC.[/b]
+
+PalworldFXCore is a native DLL that loads with the game. It doesn't change graphics settings, game files or saves. It is a port of my Expedition 33 and Windrose mods (Expedition33FXCore, WindroseFXCore) to Palworld (Unreal Engine 5.1).
+
+[size=4][b]Measured results[/b][/size]
+Test PC: AMD FX-8350, Radeon RX 6600 8 GB, 32 GB DDR3, 1080p, all settings Epic, TSR, VSync off. Frame times recorded with PresentMon while standing at a large end-game base with the Pals working. The mod switched between stock and modded scheduling every minute for about 40 minutes, so every mode saw the same base.
+[list]
+[*][b]Stutters over 50 ms:[/b] 15.8 a minute stock, [b]7.2[/b] with the mod (about half)
+[*][b]1% low FPS:[/b] 15.8 stock, [b]17.2[/b] with the mod (+9%)
+[*][b]Average FPS:[/b] 28.9 stock, 29.5 with the mod (no real change)
+[/list]
+[b]Honest summary:[/b] it feels smoother, but it won't raise your average frame rate at a big base. There, Palworld's main game thread runs at 93-96% of one core no matter what, and scheduling can't make one core faster. The mod keeps the rest of the game out of that thread's way, which is where the hitches come from.
+[b]Your results will differ.[/b] Newer CPUs have less to gain. Please post yours.
+
+[size=4][b]What the mod does[/b][/size]
+[list]
+[*][b]Topology-aware thread placement[/b]: GameThread, RenderThread and RHIThread each prefer their own AMD FX module or physical core, read from your CPU's real cache layout.
+[*][b]Background workers left free[/b]: a busy base keeps Unreal's worker pool loaded, so it keeps every core. (Fencing it in, as my other FXCore mods do, made stutters worse here.)
+[*][b]Priority floors[/b]: frame threads run at Above Normal.
+[*][b]0.5 ms timer resolution[/b] and [b]power-throttling opt-out[/b].
+[/list]
+No audio fix in this one: Palworld plays its sound through Wwise and had no static on the test PC.
+
+[size=4][b]Which CPUs[/b][/size]
+[list]
+[*][b]AMD FX-8xxx/9xxx:[/b] everything applies (this is what it was built on).
+[*][b]Intel Core i7 with Hyper-Threading, Ryzen:[/b] everything applies.
+[*][b]Intel 12th gen and newer:[/b] the frame threads are placed on P-cores.
+[*][b]Dual cores or 4-core CPUs without SMT:[/b] thread placement switches itself off. The timer, priority and power fixes still apply.
+[/list]
+
+[size=4][b]Installation[/b][/size]
+[list=1]
+[*]In Steam, right-click Palworld, then Manage, then Browse local files.
+[*]Extract the zip into that folder. The files go into [b]Pal\Binaries\Win64\[/b], next to Palworld-Win64-Shipping.exe.
+[*]Launch the game through Steam as usual.
+[/list]
+Steam version only. The Game Pass / Microsoft Store version uses different folders and is not supported.
+
+[b]Check it's working:[/b] open [b]Pal\Binaries\Win64\PalworldFXCore.log[/b] after launching. It lists your CPU layout and the threads it tuned. If there's no log, the DLL didn't load. Please let me know in the comments.
+
+[size=4][b]Uninstall[/b][/size]
+Delete [b]xinput1_3.dll[/b], [b]PalworldFXCore.ini[/b] and [b]PalworldFXCore.log[/b] from Pal\Binaries\Win64.
+
+[size=4][b]Configuration[/b][/size]
+Every fix can be switched on or off individually in [b]PalworldFXCore.ini[/b]. Set [b]Enabled=0[/b] to turn the whole mod off without removing it.
+
+[size=4][b]FAQ[/b][/size]
+[b]Works with UE4SS?[/b] Yes. UE4SS loads as dwmapi.dll and this mod loads as xinput1_3.dll, so they don't collide. If another mod installs its own xinput1_3.dll, only one of the two can be installed.
+[b]Controllers?[/b] Every XInput call is passed straight through to the real xinput1_3.dll in System32, so controllers work as before.
+[b]Safe?[/b] The DLL makes no network connections and never touches saves or game files. Palworld has no anti-cheat in its install. Tested in single-player.
+[b]Game won't start after an update?[/b] Delete xinput1_3.dll to rule it out, then post in the comments with the game version.
+
+[size=4][b]Open source[/b][/size]
+Full source (C, MIT license), build instructions and the measuring tools:
+[url=https://github.com/mcirish3/PalworldFXCore]github.com/mcirish3/PalworldFXCore[/url]
+The download contains one compiled file, xinput1_3.dll, built from that source with Zig (clang), plus the .ini and text files. No scripts, no installers, no archives inside the archive.
+SHA-256 of xinput1_3.dll: {SHA}
+
+[size=4][b]Reporting results[/b][/size]
+Post your CPU, GPU and RAM, your PalworldFXCore.log, and what changed for you: stutters, frame rate.
+
+Created by Patrick McCoy, with Claude (Anthropic). The code was written with AI assistance and tested on my own PC.

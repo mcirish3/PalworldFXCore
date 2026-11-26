@@ -1,0 +1,14 @@
+LIBRARY xinput1_3
+EXPORTS
+    DllMain=Xi_1 @1
+    XInputGetState=Xi_2 @2
+    XInputSetState=Xi_3 @3
+    XInputGetCapabilities=Xi_4 @4
+    XInputEnable=Xi_5 @5
+    XInputGetDSoundAudioDeviceGuids=Xi_6 @6
+    XInputGetBatteryInformation=Xi_7 @7
+    XInputGetKeystroke=Xi_8 @8
+    Xi_100 @100 NONAME
+    Xi_101 @101 NONAME
+    Xi_102 @102 NONAME
+    Xi_103 @103 NONAME
