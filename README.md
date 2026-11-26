@@ -54,7 +54,8 @@ There is no audio fix in this one. Palworld plays its sound through Wwise, and o
 
 ## Install
 
-1. Download the latest zip from Nexus Mods, GameBanana or [Releases](../../releases).
+1. Download the latest zip from [Nexus Mods](https://www.nexusmods.com/palworld/mods/6135),
+   [GameBanana](https://gamebanana.com/mods/745809) or [Releases](../../releases).
 2. In Steam, right-click **Palworld → Manage → Browse local files**.
 3. Extract the zip into that folder. The files land in `Pal\Binaries\Win64\`, next to
    `Palworld-Win64-Shipping.exe`:
