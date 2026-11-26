@@ -57,7 +57,7 @@ Every fix can be switched on or off individually in [b]PalworldFXCore.ini[/b]. S
 Full source (C, MIT license), build instructions and the measuring tools:
 [url=https://github.com/mcirish3/PalworldFXCore]github.com/mcirish3/PalworldFXCore[/url]
 The download contains one compiled file, xinput1_3.dll, built from that source with Zig (clang), plus the .ini and text files. No scripts, no installers, no archives inside the archive.
-SHA-256 of xinput1_3.dll: {SHA}
+SHA-256 of xinput1_3.dll: 20a8221c6e8ea4f11d3c6c47bd0b0174cacb45cfd91ff151aac672d37a235d37
 
 [size=4][b]Reporting results[/b][/size]
 Post your CPU, GPU and RAM, your PalworldFXCore.log, and what changed for you: stutters, frame rate.

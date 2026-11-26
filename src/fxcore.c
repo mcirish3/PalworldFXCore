@@ -552,7 +552,7 @@ static int ScanThreads(void)
                     if (!t->ours) { int p = GetThreadPriority(h); if (p != THREAD_PRIORITY_ERROR_RETURN) t->origPrio = p; }
                     PerfTrack(tid, t->kind);
                     applied++;
-                } else if (g_otherLogged < 200) {   /* first time this thread has a name */
+                } else if (g_cfg.verboseLog && g_otherLogged < 200) {   /* first time this thread has a name */
                     /* Not moved. Logged once so new engines' thread names (Wwise, plugins) can be read. */
                     g_otherLogged++;
                     LogLine("  (left alone)     tid %5lu  prio %d  \"%ls\"", tid, GetThreadPriority(h), name);
